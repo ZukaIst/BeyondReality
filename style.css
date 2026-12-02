@@ -1,0 +1,150 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #8274B5;
+    font-family: Arial, sans-serif;
+}
+
+/* Project title */
+
+.title {
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    z-index: 10;
+    color: #FFFFFF;
+    pointer-events: none;
+}
+
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #FFF4EA;
+}
+
+.title h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: normal;
+    letter-spacing: -1px;
+    margin: 10px 0;
+    text-shadow: 0 2px 20px rgba(40, 20, 80, 0.3);
+}
+
+.title p {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #F5EFFF;
+    margin: 0;
+}
+
+/* Sound button */
+
+#soundButton {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    z-index: 100;
+    padding: 12px 22px;
+
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 30px;
+
+    background: rgba(48, 30, 83, 0.55);
+    backdrop-filter: blur(12px);
+
+    color: #FFFFFF;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#soundButton:hover {
+    background: rgba(48, 30, 83, 0.8);
+}
+
+#soundButton:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#soundButton:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+#soundButton.active {
+    background: rgba(109, 77, 163, 0.8);
+}
+
+/* Movement instructions */
+
+.controls {
+    position: absolute;
+    bottom: 30px;
+    left: 35px;
+    z-index: 10;
+
+    display: flex;
+    gap: 25px;
+
+    padding: 12px 20px;
+
+    background: rgba(48, 30, 83, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+
+    backdrop-filter: blur(8px);
+
+    color: white;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    pointer-events: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+
+    .title {
+        top: 25px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .title h1 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .title p {
+        font-size: 11px;
+    }
+
+    #soundButton {
+        top: 130px;
+        left: 20px;
+        right: auto;
+        padding: 10px 16px;
+    }
+
+    .controls {
+        left: 20px;
+        bottom: 20px;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 10px;
+    }
+}

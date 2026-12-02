@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beyond Reality | Dream World</title>
+
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js"></script>
+</head>
+
+<body>
+
+    <!-- Website interface -->
+    <div class="title">
+        <span class="subtitle">AN IMMERSIVE ART EXPERIENCE</span>
+        <h1>Beyond Reality</h1>
+        <p>Somewhere between imagination and infinity.</p>
+    </div>
+
+    <button id="soundButton" aria-pressed="false" disabled>
+        ♫ Enable Sound
+    </button>
+
+    <div class="controls">
+        <span>W A S D — Move</span>
+        <span>Mouse — Look around</span>
+    </div>
+
+    <!-- 3D World -->
+    <a-scene>
+
+        <!-- Sky -->
+        <a-sky color="#8274B5"></a-sky>
+
+        <!-- Lighting -->
+        <a-light
+            type="ambient"
+            color="#EDE1FF"
+            intensity="0.8">
+        </a-light>
+
+        <a-light
+            type="directional"
+            position="-3 8 5"
+            color="#FFE4C4"
+            intensity="1.5">
+        </a-light>
+
+        <!-- Camera -->
+        <a-camera position="0 1.6 8">
+        </a-camera>
+
+        <!-- Generated stars -->
+        <a-entity star-field="count: 1800; radius: 85">
+        </a-entity>
+
+        <!-- Floating stardust -->
+        <a-entity
+            position="0 4 0"
+            star-dust="count: 100">
+        </a-entity>
+
+        <!-- Background music -->
+        <a-entity id="backgroundMusic"
+            sound="src: url(audio/dream.mp3);
+                   loop: true;
+                   volume: 0.35;
+                   positional: false">
+        </a-entity>
+
+        <!-- Wind -->
+        <a-entity id="windAudio"
+            sound="src: url(audio/wind.mp3);
+                   loop: true;
+                   volume: 0.12;
+                   positional: false">
+        </a-entity>
+
+        <!-- Main floating island -->
+        <a-cylinder
+            position="0 -0.5 0"
+            radius="9"
+            height="1"
+            color="#E7C6FF">
+        </a-cylinder>
+
+        <a-cone
+            position="0 -3 0"
+            radius-bottom="0.5"
+            radius-top="9"
+            height="4"
+            color="#8169B1">
+        </a-cone>
+
+        <!-- Moon -->
+        <a-sphere
+            position="-9 10 -18"
+            radius="3"
+            material="color: #FFF2D1;
+                      shader: flat">
+        </a-sphere>
+
+        <!-- Ringed planet -->
+        <a-entity position="11 7 -15"
+            animation="property: rotation;
+                       to: 0 360 0;
+                       dur: 30000;
+                       loop: true;
+                       easing: linear">
+
+            <a-sphere
+                radius="2.4"
+                color="#ECA7BE">
+            </a-sphere>
+
+            <a-torus
+                radius="3.4"
+                radius-tubular="0.13"
+                rotation="65 0 20"
+                color="#FFE5AC">
+            </a-torus>
+
+            <a-torus
+                radius="3.8"
+                radius-tubular="0.06"
+                rotation="65 0 20"
+                color="#FFFFFF">
+            </a-torus>
+
+        </a-entity>
+
+        <!-- Small floating planet -->
+        <a-sphere
+            position="-5 5 -9"
+            radius="0.9"
+            color="#A8DADC"
+            animation="property: position;
+                       to: -5 6 -9;
+                       dur: 3000;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+        </a-sphere>
+
+        <!-- Distant planet -->
+        <a-sphere
+            position="16 12 15"
+            radius="3.5"
+            color="#A8B8FF">
+        </a-sphere>
+
+        <!-- Mysterious portal -->
+        <a-entity position="0 0 -5">
+
+            <!-- Left pillar -->
+            <a-box
+                position="-1.5 2 0"
+                width="0.5"
+                height="4"
+                depth="0.7"
+                color="#FFF4EA">
+            </a-box>
+
+            <!-- Right pillar -->
+            <a-box
+                position="1.5 2 0"
+                width="0.5"
+                height="4"
+                depth="0.7"
+                color="#FFF4EA">
+            </a-box>
+
+            <!-- Top -->
+            <a-box
+                position="0 4 0"
+                width="3.5"
+                height="0.5"
+                depth="0.7"
+                color="#FFF4EA">
+            </a-box>
+
+            <!-- Portal surface -->
+            <a-plane
+                position="0 2 0"
+                width="2.5"
+                height="3.5"
+                material="color: #C598FF;
+                          shader: flat;
+                          transparent: true;
+                          opacity: 0.65;
+                          side: double"
+                animation="property: material.opacity;
+                           from: 0.35;
+                           to: 0.85;
+                           dur: 2000;
+                           dir: alternate;
+                           loop: true">
+            </a-plane>
+
+            <!-- Portal light -->
+            <a-light
+                type="point"
+                position="0 2 0.5"
+                color="#C77DFF"
+                intensity="1.5"
+                distance="7">
+            </a-light>
+
+            <!-- Portal audio -->
+            <a-entity id="portalAudio"
+                position="0 2 0"
+                sound="src: url(audio/portal.mp3);
+                       loop: true;
+                       volume: 0.5;
+                       positional: true;
+                       refDistance: 1;
+                       rolloffFactor: 1.5">
+            </a-entity>
+
+        </a-entity>
+
+        <!-- Floating staircase -->
+        <a-entity
+            position="4 0 -1"
+            rotation="0 -25 0"
+            dream-stairs="count: 12">
+        </a-entity>
+
+        <!-- Floating island on the left -->
+        <a-entity position="-10 2 -8"
+            animation="property: position;
+                       to: -10 3 -8;
+                       dur: 5000;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+
+            <a-cylinder
+                radius="3"
+                height="0.6"
+                color="#F4C2D7">
+            </a-cylinder>
+
+            <a-cone
+                position="0 -1.8 0"
+                radius-top="3"
+                radius-bottom="0"
+                height="3"
+                color="#9276C5">
+            </a-cone>
+
+            <!-- Island architecture -->
+            <a-cylinder
+                position="-1.5 1.5 0"
+                radius="0.25"
+                height="3"
+                color="#FFF4EA">
+            </a-cylinder>
+
+            <a-cylinder
+                position="1.5 1.5 0"
+                radius="0.25"
+                height="3"
+                color="#FFF4EA">
+            </a-cylinder>
+
+            <a-box
+                position="0 3.2 0"
+                width="4"
+                height="0.4"
+                depth="2"
+                color="#FFF4EA">
+            </a-box>
+
+        </a-entity>
+
+        <!-- Floating island on the right -->
+        <a-entity position="12 3 -9"
+            animation="property: position;
+                       to: 12 4 -9;
+                       dur: 6000;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+
+            <a-cylinder
+                radius="2.5"
+                height="0.6"
+                color="#B8E0D2">
+            </a-cylinder>
+
+            <a-cone
+                position="0 -1.6 0"
+                radius-top="2.5"
+                radius-bottom="0"
+                height="2.6"
+                color="#9276C5">
+            </a-cone>
+
+            <a-torus
+                position="0 2 0"
+                radius="1.4"
+                radius-tubular="0.18"
+                material="color: #FFE5AC;
+                          emissive: #FFD166;
+                          emissiveIntensity: 0.5"
+                animation="property: rotation;
+                           to: 0 360 0;
+                           dur: 8000;
+                           loop: true;
+                           easing: linear">
+            </a-torus>
+
+        </a-entity>
+
+        <!-- Additional distant island -->
+        <a-entity position="-15 5 12"
+            animation="property: position;
+                       to: -15 6 12;
+                       dur: 7000;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+
+            <a-cylinder
+                radius="2.5"
+                height="0.6"
+                color="#F8D5E5">
+            </a-cylinder>
+
+            <a-cone
+                position="0 -1.8 0"
+                radius-top="2.5"
+                radius-bottom="0"
+                height="3"
+                color="#9276C5">
+            </a-cone>
+
+            <a-octahedron
+                position="0 2 0"
+                radius="1.2"
+                material="color: #FFC8DD;
+                          emissive: #FF85B3;
+                          emissiveIntensity: 0.7"
+                animation="property: rotation;
+                           to: 360 360 0;
+                           dur: 12000;
+                           loop: true;
+                           easing: linear">
+            </a-octahedron>
+
+        </a-entity>
+
+        <!-- Pink cloud -->
+        <a-entity
+            position="-7 5 -3"
+            dream-cloud="color: #FFD9E8"
+            animation="property: position;
+                       to: -4 5 -3;
+                       dur: 12000;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+        </a-entity>
+
+        <!-- White cloud -->
+        <a-entity
+            position="7 8 -8"
+            dream-cloud="color: #FFFFFF"
+            animation="property: position;
+                       to: 10 8 -8;
+                       dur: 15000;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+        </a-entity>
+
+        <!-- Background clouds -->
+        <a-entity
+            position="-2 3 -15"
+            scale="1.5 1.5 1.5"
+            dream-cloud="color: #FBE5F5">
+        </a-entity>
+
+        <a-entity
+            position="-12 8 9"
+            scale="1.5 1.5 1.5"
+            dream-cloud="color: #E2D6FF">
+        </a-entity>
+
+        <a-entity
+            position="10 5 13"
+            dream-cloud="color: #FFD9E8">
+        </a-entity>
+
+        <a-entity
+            position="2 12 5"
+            scale="1.3 1.3 1.3"
+            dream-cloud="color: #FFFFFF">
+        </a-entity>
+
+        <!-- Crystal 1: Cyan and violet -->
+        <a-entity
+            position="-3 2 1"
+            dream-crystal="radius: 0.8;
+                           color1: #7DF9FF;
+                           color2: #C77DFF"
+            animation="property: position;
+                       to: -3 2.7 1;
+                       dur: 2500;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+
+            <a-entity id="crystalAudio"
+                sound="src: url(audio/crystal.mp3);
+                       loop: true;
+                       volume: 0.4;
+                       positional: true;
+                       refDistance: 1;
+                       rolloffFactor: 1.5">
+            </a-entity>
+
+        </a-entity>
+
+        <!-- Crystal 2: Pink and gold -->
+        <a-entity
+            position="3 2.5 3"
+            dream-crystal="radius: 0.6;
+                           color1: #FF8AE2;
+                           color2: #FFD166"
+            animation="property: position;
+                       to: 3 3.2 3;
+                       dur: 2200;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+        </a-entity>
+
+        <!-- Crystal 3: Gold and mint -->
+        <a-entity
+            position="-5 3 -4"
+            dream-crystal="radius: 0.5;
+                           color1: #FFE66D;
+                           color2: #9BF6FF"
+            animation="property: position;
+                       to: -5 4 -4;
+                       dur: 3000;
+                       dir: alternate;
+                       loop: true;
+                       easing: easeInOutSine">
+        </a-entity>
+
+        <!-- Surreal sculpture -->
+        <a-entity position="-4 2 -2"
+            animation="property: rotation;
+                       to: 0 360 0;
+                       dur: 18000;
+                       loop: true;
+                       easing: linear">
+
+            <a-torus
+                radius="1.2"
+                radius-tubular="0.1"
+                rotation="0 0 45"
+                color="#FFE5AC">
+            </a-torus>
+
+            <a-torus
+                radius="1.2"
+                radius-tubular="0.1"
+                rotation="90 0 0"
+                color="#FFFFFF">
+            </a-torus>
+
+            <a-sphere
+                radius="0.4"
+                color="#F6A9D0">
+            </a-sphere>
+
+        </a-entity>
+
+    </a-scene>
+
+</body>
+</html>
